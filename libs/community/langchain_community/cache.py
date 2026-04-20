@@ -2519,7 +2519,7 @@ class CachlySemanticCache(BaseCache):
         """Async variant of ``lookup``."""
         import asyncio  # noqa: PLC0415
 
-        loop = asyncio.get_event_loop()
+        loop = asyncio.get_running_loop()
         return await loop.run_in_executor(None, self.lookup, prompt, llm_string)
 
     async def aupdate(
@@ -2528,12 +2528,12 @@ class CachlySemanticCache(BaseCache):
         """Async variant of ``update``."""
         import asyncio  # noqa: PLC0415
 
-        loop = asyncio.get_event_loop()
+        loop = asyncio.get_running_loop()
         await loop.run_in_executor(None, self.update, prompt, llm_string, return_val)
 
     async def aclear(self, **kwargs: Any) -> None:
         """Async variant of ``clear``."""
         import asyncio  # noqa: PLC0415
 
-        loop = asyncio.get_event_loop()
+        loop = asyncio.get_running_loop()
         await loop.run_in_executor(None, self.clear, **kwargs)
